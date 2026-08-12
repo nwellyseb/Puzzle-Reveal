@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Puzzle Reveal 🧩</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; user-select:none; }
+  body {
+    background: linear-gradient(135deg, #ffe6ea 0%, #ffc3d0 100%);
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:20px;
+  }
+  h1 { color:#e63956; font-size:22px; margin-bottom:6px; text-align:center; }
+  p.sub { color:#8a5560; font-size:14px; margin-bottom:18px; text-align:center; }
+  .puzzle-grid {
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:4px; width:300px; height:300px;
+    background:#fff; padding:6px; border-radius:16px; box-shadow:0 15px 35px rgba(230,80,115,0.25);
+  }
+  .piece {
+    background: linear-gradient(135deg,#ff8fa3,#ff4769);
+    border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-size:22px; color:#fff; cursor:pointer; transition: opacity 0.4s, transform 0.4s;
+  }
+  .piece.solved { opacity:0; pointer-events:none; }
+  .message-box {
+    position:relative; width:300px; height:300px; margin-top:-300px; z-index:-1;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    background:#fff0f3; border-radius:16px; padding:20px; font-weight:700; color:#c72c48; font-size:16px;
+  }
+  .layer-wrap { position:relative; }
+  .status { margin-top:18px; font-size:13px; font-weight:600; color:#b06070; }
+</style>
+</head>
+<body>
+<h1>Tap every piece to reveal the message 🧩</h1>
+<p class="sub">9 pieces are covering it — clear them all!</p>
+
+<div class="layer-wrap">
+  <div class="message-box">You make every ordinary day feel like a celebration. I love you. 💕</div>
+  <div class="puzzle-grid" id="grid"></div>
+</div>
+
+<div class="status" id="status">0 / 9 pieces cleared</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  const status = document.getElementById('status');
+  const icons = ['💖','✨','🌸','💕','😍','💘','🌷','💫','❤️'];
+  let cleared = 0;
+
+  icons.forEach((icon, i) => {
+    const piece = document.createElement('div');
+    piece.className = 'piece';
+    piece.innerText = icon;
+    piece.addEventListener('click', () => {
+      if (piece.classList.contains('solved')) return;
+      piece.classList.add('solved');
+      cleared++;
+      status.innerText = cleared === 9 ? 'All pieces cleared! 💕' : `${cleared} / 9 pieces cleared`;
+    });
+    grid.appendChild(piece);
+  });
+</script>
+</body>
+</html>
